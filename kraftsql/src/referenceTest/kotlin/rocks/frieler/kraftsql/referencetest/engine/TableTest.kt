@@ -16,13 +16,16 @@ import rocks.frieler.kraftsql.engine.drop
 import rocks.frieler.kraftsql.engine.insertInto
 import rocks.frieler.kraftsql.referencetest.ReferenceTestConfiguration
 
+/* Design decision: Each test uses a table name of its own, so a table left over by one test, e.g. because the engine
+ * rejected dropping it, doesn't interfere with the others. Engines may also limit the rate of changes per table, like
+ * BigQuery does, which tests creating and dropping the same table in quick succession would exceed. */
 class TableTest {
     @Test
     fun `Engine can create and drop a Table`() {
         val table = Table<DataRow>(
             ReferenceTestConfiguration.database,
             ReferenceTestConfiguration.namespace,
-            "things",
+            "things_create_and_drop",
             listOf(
                 Column("id", Type.INTEGER),
                 Column("value", Type.NULLABLE_STRING),
@@ -37,7 +40,7 @@ class TableTest {
         val table = Table<DataRow>(
             ReferenceTestConfiguration.database,
             ReferenceTestConfiguration.namespace,
-            "things",
+            "things_insert",
             listOf(
                 Column("id", Type.INTEGER),
                 Column("value", Type.NULLABLE_STRING),
@@ -63,7 +66,7 @@ class TableTest {
         val table = Table<DataRow>(
             ReferenceTestConfiguration.database,
             ReferenceTestConfiguration.namespace,
-            "things",
+            "things_collect",
             listOf(
                 Column("id", Type.INTEGER),
                 Column("value", Type.NULLABLE_STRING),
@@ -90,7 +93,7 @@ class TableTest {
         val actualTable = Table<DataRow>(
             ReferenceTestConfiguration.database,
             ReferenceTestConfiguration.namespace,
-            "things",
+            "things_insert_missing_nullable",
             listOf(
                 Column("id", Type.INTEGER),
                 Column("value", Type.NULLABLE_STRING),
@@ -99,7 +102,7 @@ class TableTest {
         val targetTable = Table<DataRow>(
             ReferenceTestConfiguration.database,
             ReferenceTestConfiguration.namespace,
-            "things",
+            "things_insert_missing_nullable",
             listOf(
                 Column("id", Type.INTEGER),
             ))
@@ -147,7 +150,7 @@ class TableTest {
         val table = Table<DataRow>(
             ReferenceTestConfiguration.database,
             ReferenceTestConfiguration.namespace,
-            "things",
+            "things_not_existing",
             listOf(
                 Column("id", Type.INTEGER),
                 Column("value", Type.NULLABLE_STRING),
