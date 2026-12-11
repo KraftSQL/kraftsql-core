@@ -3,11 +3,11 @@
 # This file is expected to be part of source control.
 # To regenerate this file, run: ./gradlew :kraftsql:dependencies --write-locks
 com.fasterxml.jackson.core:jackson-annotations:2.22=dokkaJavadocGeneratorRuntimeResolver~internal
-com.fasterxml.jackson.core:jackson-core:2.22.2=dokkaJavadocGeneratorRuntimeResolver~internal
-com.fasterxml.jackson.core:jackson-databind:2.22.2=dokkaJavadocGeneratorRuntimeResolver~internal
-com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.22.2=dokkaJavadocGeneratorRuntimeResolver~internal
-com.fasterxml.jackson.module:jackson-module-kotlin:2.22.2=dokkaJavadocGeneratorRuntimeResolver~internal
-com.fasterxml.jackson:jackson-bom:2.22.2=dokkaJavadocGeneratorRuntimeResolver~internal
+com.fasterxml.jackson.core:jackson-core:2.22.4=dokkaJavadocGeneratorRuntimeResolver~internal
+com.fasterxml.jackson.core:jackson-databind:2.22.4=dokkaJavadocGeneratorRuntimeResolver~internal
+com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.22.4=dokkaJavadocGeneratorRuntimeResolver~internal
+com.fasterxml.jackson.module:jackson-module-kotlin:2.22.4=dokkaJavadocGeneratorRuntimeResolver~internal
+com.fasterxml.jackson:jackson-bom:2.22.4=dokkaJavadocGeneratorRuntimeResolver~internal
 com.fasterxml.woodstox:woodstox-core:7.2.0=dokkaJavadocGeneratorRuntimeResolver~internal
 com.soywiz.korlibs.korte:korte-jvm:4.0.10=dokkaJavadocGeneratorRuntimeResolver~internal
 io.github.java-diff-utils:java-diff-utils:4.16=referenceTestRuntimeClasspath,testRuntimeClasspath
@@ -35,13 +35,13 @@ org.bouncycastle:bcprov-jdk18on:1.84=kotlinBouncyCastleConfiguration
 org.bouncycastle:bcutil-jdk18on:1.84=kotlinBouncyCastleConfiguration
 org.codehaus.woodstox:stax2-api:4.3.0=dokkaJavadocGeneratorRuntimeResolver~internal
 org.freemarker:freemarker:2.3.35=dokkaJavadocGeneratorRuntimeResolver~internal
-org.jetbrains.dokka:analysis-kotlin-symbols:2.3.0=dokkaJavadocGeneratorRuntimeResolver~internal
-org.jetbrains.dokka:analysis-markdown:2.3.0=dokkaJavadocGeneratorRuntimeResolver~internal
-org.jetbrains.dokka:dokka-base:2.3.0=dokkaJavadocGeneratorRuntimeResolver~internal,dokkaJavadocPluginIntransitiveResolver~internal
-org.jetbrains.dokka:dokka-core:2.3.0=dokkaJavadocGeneratorRuntimeResolver~internal
-org.jetbrains.dokka:javadoc-plugin:2.3.0=dokkaJavadocGeneratorRuntimeResolver~internal,dokkaJavadocPluginIntransitiveResolver~internal
-org.jetbrains.dokka:kotlin-as-java-plugin:2.3.0=dokkaJavadocGeneratorRuntimeResolver~internal
-org.jetbrains.dokka:templating-plugin:2.3.0=dokkaJavadocGeneratorRuntimeResolver~internal,dokkaJavadocPluginIntransitiveResolver~internal
+org.jetbrains.dokka:analysis-kotlin-symbols:2.3.1=dokkaJavadocGeneratorRuntimeResolver~internal
+org.jetbrains.dokka:analysis-markdown:2.3.1=dokkaJavadocGeneratorRuntimeResolver~internal
+org.jetbrains.dokka:dokka-base:2.3.1=dokkaJavadocGeneratorRuntimeResolver~internal,dokkaJavadocPluginIntransitiveResolver~internal
+org.jetbrains.dokka:dokka-core:2.3.1=dokkaJavadocGeneratorRuntimeResolver~internal
+org.jetbrains.dokka:javadoc-plugin:2.3.1=dokkaJavadocGeneratorRuntimeResolver~internal,dokkaJavadocPluginIntransitiveResolver~internal
+org.jetbrains.dokka:kotlin-as-java-plugin:2.3.1=dokkaJavadocGeneratorRuntimeResolver~internal
+org.jetbrains.dokka:templating-plugin:2.3.1=dokkaJavadocGeneratorRuntimeResolver~internal,dokkaJavadocPluginIntransitiveResolver~internal
 org.jetbrains.kotlin:kotlin-build-tools-api:2.4.0=kotlinAbiValidationCompatClasspath
 org.jetbrains.kotlin:kotlin-build-tools-api:2.4.21=kotlinBuildToolsApiClasspath,kotlinCompilerClasspath,kotlinKlibCommonizerClasspath
 org.jetbrains.kotlin:kotlin-build-tools-compat:2.4.21=kotlinAbiValidationCompatClasspath,kotlinBuildToolsApiClasspath,kotlinCompilerClasspath
