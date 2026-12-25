@@ -4,11 +4,11 @@
 # To regenerate this file, run: ./gradlew :examples:dependencies --write-locks
 com.h2database:h2:2.5.252=integrationTestRuntimeClasspath,runtimeClasspath,testRuntimeClasspath
 io.github.java-diff-utils:java-diff-utils:4.16=integrationTestRuntimeClasspath,testRuntimeClasspath
-io.kotest:kotest-assertions-core-jvm:6.2.7=integrationTestRuntimeClasspath,testCompileClasspath,testRuntimeClasspath
-io.kotest:kotest-assertions-shared-jvm:6.2.7=integrationTestRuntimeClasspath,testCompileClasspath,testRuntimeClasspath
-io.kotest:kotest-assertions-shared:6.2.7=integrationTestRuntimeClasspath,testCompileClasspath,testRuntimeClasspath
-io.kotest:kotest-common-jvm:6.2.7=integrationTestRuntimeClasspath,testRuntimeClasspath
-io.kotest:kotest-common:6.2.7=integrationTestRuntimeClasspath,testRuntimeClasspath
+io.kotest:kotest-assertions-core-jvm:6.3.0=integrationTestRuntimeClasspath,testCompileClasspath,testRuntimeClasspath
+io.kotest:kotest-assertions-shared-jvm:6.3.0=integrationTestRuntimeClasspath,testCompileClasspath,testRuntimeClasspath
+io.kotest:kotest-assertions-shared:6.3.0=integrationTestRuntimeClasspath,testCompileClasspath,testRuntimeClasspath
+io.kotest:kotest-common-jvm:6.3.0=integrationTestRuntimeClasspath,testRuntimeClasspath
+io.kotest:kotest-common:6.3.0=integrationTestRuntimeClasspath,testRuntimeClasspath
 io.mockk:mockk-agent-api-jvm:1.14.13=testCompileClasspath,testRuntimeClasspath
 io.mockk:mockk-agent-api:1.14.13=testCompileClasspath,testRuntimeClasspath
 io.mockk:mockk-agent-jvm:1.14.13=testCompileClasspath,testRuntimeClasspath
