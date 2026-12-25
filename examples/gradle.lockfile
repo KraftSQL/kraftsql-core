@@ -2,7 +2,7 @@
 # Manual edits can break the build and are not advised.
 # This file is expected to be part of source control.
 # To regenerate this file, run: ./gradlew :examples:dependencies --write-locks
-com.h2database:h2:2.5.252=integrationTestRuntimeClasspath,runtimeClasspath,testRuntimeClasspath
+com.h2database:h2:2.6.260=integrationTestRuntimeClasspath,runtimeClasspath,testRuntimeClasspath
 io.github.java-diff-utils:java-diff-utils:4.16=integrationTestRuntimeClasspath,testRuntimeClasspath
 io.kotest:kotest-assertions-core-jvm:6.2.7=integrationTestRuntimeClasspath,testCompileClasspath,testRuntimeClasspath
 io.kotest:kotest-assertions-shared-jvm:6.2.7=integrationTestRuntimeClasspath,testCompileClasspath,testRuntimeClasspath
