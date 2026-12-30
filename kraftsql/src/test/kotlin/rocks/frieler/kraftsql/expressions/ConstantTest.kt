@@ -6,6 +6,7 @@ import io.kotest.matchers.shouldNotBe
 import org.junit.jupiter.api.Test
 import rocks.frieler.kraftsql.data.Type
 
+// TODO(plan) step 6 (optional): Add a test that a Constant has no subexpressions.
 class ConstantTest {
     @Test
     fun `Constant of a non-null value has the non-nullable Type`() {

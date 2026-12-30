@@ -13,6 +13,7 @@ import rocks.frieler.kraftsql.data.NamedExpression
 import rocks.frieler.kraftsql.data.Type
 import rocks.frieler.kraftsql.data.Column as ColumnDefinition
 
+// TODO(plan) step 6 (optional): Add a test that a Column has no subexpressions.
 class ColumnTest {
     @Test
     fun `Column can be created from name and inlined type`() {

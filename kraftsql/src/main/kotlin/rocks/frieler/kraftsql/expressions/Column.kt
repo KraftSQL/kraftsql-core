@@ -31,6 +31,7 @@ class Column<T> @PublishedApi internal constructor(
      */
     override val expression: Column<T> get() = this
 
+    // TODO(plan) step 6 (optional): Override subexpressions with emptyList().
     override fun toString() = name
 
     override fun equals(other: Any?): Boolean = other is Column<*>

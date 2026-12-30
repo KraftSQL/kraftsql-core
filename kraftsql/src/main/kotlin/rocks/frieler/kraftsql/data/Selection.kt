@@ -1,5 +1,6 @@
 package rocks.frieler.kraftsql.data
 
+import rocks.frieler.kraftsql.expressions.Equals
 import rocks.frieler.kraftsql.expressions.Expression
 import rocks.frieler.kraftsql.expressions.Column as ColumnExpression
 
@@ -19,8 +20,8 @@ import rocks.frieler.kraftsql.expressions.Column as ColumnExpression
  * @param source the [Data] to select the columns from
  * @param expressions the [NamedExpression]s to select as columns, evaluated against the [source]
  * @throws IllegalArgumentException if [expressions] is empty, if two of them have the same name, or if an [Expression]
- * references a [Column][rocks.frieler.kraftsql.expressions.Column] that is not in the [schema][Data.schema] of the
- * [source] with the same name and [Type]
+ * references - directly or nested in other [Expression]s - a [Column][rocks.frieler.kraftsql.expressions.Column] that is
+ * not in the [schema][Data.schema] of the [source] with the same name and [Type]
  */
 class Selection(
     val source: Data<*>,
@@ -29,14 +30,19 @@ class Selection(
     init {
         require(expressions.isNotEmpty()) { "Selection needs at least one expression." }
         require(expressions.map { it.name }.toSet().size == expressions.size) { "Selection must not define a column more than once: $expressions." }
-        expressions.forEach {
-            // TODO: Check the nested Columns referenced by other kinds of Expressions, once there are any.
-            (it.expression as? ColumnExpression<*>)?.apply {
-                require(source.schema.any { column -> column.name == name }) { "No column '$name' in source; did you mean one of ${source.schema.map { column -> column.name }}?" }
-                val referencedColumnType = source.schema.first { column -> column.name == name }.type
-                require(type == referencedColumnType) { "Column '${name}' in source is of type '$referencedColumnType', which does not match '${type}'." }
-            }
+        expressions.flatMap { referencedColumns(it.expression) }.forEach {
+            require(source.schema.any { column -> column.name == it.name }) { "No column '${it.name}' in source; did you mean one of ${source.schema.map { column -> column.name }}?" }
+            val referencedColumnType = source.schema.first { column -> column.name == it.name }.type
+            require(it.type == referencedColumnType) { "Column '${it.name}' in source is of type '$referencedColumnType', which does not match '${it.type}'." }
         }
+    }
+
+    // TODO(plan) step 6 (optional): Replace the `when` over the kinds of Expressions by walking Expression.subexpressions
+    //  recursively, so that only Column needs to be known here and new Expressions need no change.
+    private fun referencedColumns(expression: Expression<*>): List<ColumnExpression<*>> = when (expression) {
+        is ColumnExpression<*> -> listOf(expression)
+        is Equals -> referencedColumns(expression.left) + referencedColumns(expression.right)
+        else -> emptyList()
     }
 
     /**
@@ -52,8 +58,8 @@ class Selection(
  * @param columns the [NamedExpression]s to select as columns
  * @return a [Selection] of the columns, with generic [DataRow]s as rows
  * @throws IllegalArgumentException if no columns are given, if two columns have the same name, or if an [Expression]
- * references a [Column][rocks.frieler.kraftsql.expressions.Column] that is not in the [schema][Data.schema] of this
- * [Data] with the same name and [Type]
+ * references - directly or nested in other [Expression]s - a [Column][rocks.frieler.kraftsql.expressions.Column] that is
+ * not in the [schema][Data.schema] of this [Data] with the same name and [Type]
  * @see Selection
  */
 fun Data<*>.select(columns: List<NamedExpression<*>>): Data<DataRow> = Selection(this, columns)
@@ -66,7 +72,7 @@ fun Data<*>.select(columns: List<NamedExpression<*>>): Data<DataRow> = Selection
  * @param columns the [NamedExpression]s to select as columns
  * @return a [Selection] of the columns, with generic [DataRow]s as rows
  * @throws IllegalArgumentException if no columns are given, if two columns have the same name, or if an [Expression]
- * references a [Column][rocks.frieler.kraftsql.expressions.Column] that is not in the [schema][Data.schema] of this
- * [Data] with the same name and [Type]
+ * references - directly or nested in other [Expression]s - a [Column][rocks.frieler.kraftsql.expressions.Column] that is
+ * not in the [schema][Data.schema] of this [Data] with the same name and [Type]
  */
 fun Data<*>.select(vararg columns: NamedExpression<*>): Data<DataRow> = select(columns.toList())

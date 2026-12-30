@@ -22,6 +22,7 @@ class Constant<T> @PublishedApi internal constructor(
         require(type.accepts(value)) { "$value is not of type $type." }
     }
 
+    // TODO(plan) step 6 (optional): Override subexpressions with emptyList().
     /**
      * Returns the String value of the [value], e.g. `42`, `foo` or `null`.
      */
