@@ -8,7 +8,6 @@ import io.mockk.every
 import io.mockk.mockk
 import org.junit.jupiter.api.Test
 import rocks.frieler.kraftsql.expressions.Constant
-import rocks.frieler.kraftsql.expressions.Expression
 import rocks.frieler.kraftsql.expressions.get
 import rocks.frieler.kraftsql.expressions.Column as ColumnExpression
 
@@ -68,6 +67,7 @@ class SelectionTest {
         shouldThrow<IllegalArgumentException> {
             Selection(source, listOf(ColumnExpression<String>("unknown")))
         }.apply {
+            message shouldContain "'unknown'"
             message shouldContain source.schema.map { column -> column.name }.toString()
         }
     }

@@ -32,7 +32,7 @@ class Selection(
         expressions.forEach {
             // TODO: Check the nested Columns referenced by other kinds of Expressions, once there are any.
             (it.expression as? ColumnExpression<*>)?.apply {
-                require(source.schema.any { column -> column.name == name }) { "No column '$it.name' in source; did you mean one of ${source.schema.map { column -> column.name }}?" }
+                require(source.schema.any { column -> column.name == name }) { "No column '$name' in source; did you mean one of ${source.schema.map { column -> column.name }}?" }
                 val referencedColumnType = source.schema.first { column -> column.name == name }.type
                 require(type == referencedColumnType) { "Column '${name}' in source is of type '$referencedColumnType', which does not match '${type}'." }
             }
