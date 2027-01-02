@@ -46,6 +46,11 @@ class ColumnTest {
     }
 
     @Test
+    fun `Column has no subexpressions`() {
+        Column<Int>("integer").subexpressions shouldBe emptyList()
+    }
+
+    @Test
     fun `Column's toString() returns its name`() {
         val column = Column<Int>("the_column")
 

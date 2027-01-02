@@ -10,6 +10,7 @@ import rocks.frieler.kraftsql.engine.DataClassSerDe
 import rocks.frieler.kraftsql.engine.Engine
 import rocks.frieler.kraftsql.expressions.Column
 import rocks.frieler.kraftsql.expressions.Constant
+import rocks.frieler.kraftsql.expressions.Equals
 import rocks.frieler.kraftsql.expressions.Expression
 import kotlin.reflect.KClass
 
@@ -58,6 +59,7 @@ class KraftSqlLocalEngine(
     private fun evaluateExpression(expression: Expression<*>, row: DataRow) : Any? = when (expression) {
         is Constant<*> -> expression.value
         is Column<*> -> row[expression.name]
+        is Equals -> evaluateExpression(expression.left, row) == evaluateExpression(expression.right, row)
         else -> throw NotImplementedError("Evaluating $expression is not supported.")
     }
 

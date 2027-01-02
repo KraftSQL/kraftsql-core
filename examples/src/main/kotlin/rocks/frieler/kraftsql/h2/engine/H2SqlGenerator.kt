@@ -8,6 +8,7 @@ import rocks.frieler.kraftsql.data.Table
 import rocks.frieler.kraftsql.engine.DataClassSerDe
 import rocks.frieler.kraftsql.expressions.Column
 import rocks.frieler.kraftsql.expressions.Constant
+import rocks.frieler.kraftsql.expressions.Equals
 import rocks.frieler.kraftsql.expressions.Expression
 
 /**
@@ -48,9 +49,10 @@ object H2SqlGenerator {
         FROM (${makeSQL(data.source)}) AS `source`
     """.trimIndent() // TODO: Merge multiple Selections.
 
-    private fun expression(expression: Expression<*>) = when (expression) {
+    private fun expression(expression: Expression<*>): String = when (expression) {
         is Constant<*> -> constant(expression)
         is Column<*> -> column(expression)
+        is Equals -> "(${expression(expression.left)}) IS NOT DISTINCT FROM (${expression(expression.right)})"
         else -> throw NotImplementedError("Rendering $expression is not implemented.")
     }
 

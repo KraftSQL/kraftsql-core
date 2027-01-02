@@ -19,6 +19,7 @@ import rocks.frieler.kraftsql.data.Table
 import rocks.frieler.kraftsql.data.Type
 import rocks.frieler.kraftsql.data.named
 import rocks.frieler.kraftsql.expressions.Constant
+import rocks.frieler.kraftsql.expressions.eq
 import rocks.frieler.kraftsql.expressions.get
 
 class KraftSqlLocalEngineTest {
@@ -184,6 +185,22 @@ class KraftSqlLocalEngineTest {
         val result = engine.collect(selectionOfConstant, DataRow::class)
 
         result.single()["answer"] shouldBe 42
+    }
+
+    @Test
+    fun `KraftSQLLocalEngine can evaluate Equals Expressions`() {
+        val selectionOfEquals = Selection(
+            ConstantData(DataRow("id" to 1)),
+            listOf(
+                (Constant(42) eq Constant(42)) named "equal",
+                (Constant(42) eq Constant(0)) named "different",
+            ),
+        )
+
+        val result = engine.collect(selectionOfEquals, DataRow::class)
+
+        result.single()["equal"] shouldBe true
+        result.single()["different"] shouldBe false
     }
 
     @Test

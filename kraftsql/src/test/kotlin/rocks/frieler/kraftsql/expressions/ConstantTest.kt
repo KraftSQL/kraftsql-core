@@ -50,6 +50,11 @@ class ConstantTest {
     }
 
     @Test
+    fun `Constant has no subexpressions`() {
+        Constant<Int>(123).subexpressions shouldBe emptyList()
+    }
+
+    @Test
     fun `Constant equals another Constant with an equal value of the same type`() {
         Constant<Int>(123) shouldBe Constant<Int>(123)
     }

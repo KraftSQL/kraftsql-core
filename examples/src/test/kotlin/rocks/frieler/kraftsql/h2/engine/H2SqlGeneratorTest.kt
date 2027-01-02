@@ -10,6 +10,7 @@ import rocks.frieler.kraftsql.data.Table
 import rocks.frieler.kraftsql.data.Type
 import rocks.frieler.kraftsql.data.named
 import rocks.frieler.kraftsql.expressions.Constant
+import rocks.frieler.kraftsql.expressions.eq
 import rocks.frieler.kraftsql.expressions.get
 
 class H2SqlGeneratorTest {
@@ -66,6 +67,16 @@ class H2SqlGeneratorTest {
 
         H2SqlGenerator.makeSQL(selection).normalized() shouldBe
                 "SELECT CAST(NULL AS INTEGER) AS `answer` " +
+                "FROM (${H2SqlGenerator.makeSQL(source).normalized()}) AS `source`"
+    }
+
+    @Test
+    fun `makeSQL selects a named Equals of a Selection as null-safe comparison aliased by its name`() {
+        val source = ConstantData(DataRow("foo" to "bar"))
+        val selection = Selection(source, listOf((source.get<String>("foo") eq Constant("bar")) named "is_bar"))
+
+        H2SqlGenerator.makeSQL(selection).normalized() shouldBe
+                "SELECT (`foo`) IS NOT DISTINCT FROM (CAST('bar' AS VARCHAR)) AS `is_bar` " +
                 "FROM (${H2SqlGenerator.makeSQL(source).normalized()}) AS `source`"
     }
 
