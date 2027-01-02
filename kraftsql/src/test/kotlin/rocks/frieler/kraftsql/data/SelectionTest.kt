@@ -8,7 +8,7 @@ import io.mockk.every
 import io.mockk.mockk
 import org.junit.jupiter.api.Test
 import rocks.frieler.kraftsql.expressions.Constant
-import rocks.frieler.kraftsql.expressions.eq
+import rocks.frieler.kraftsql.expressions.Expression
 import rocks.frieler.kraftsql.expressions.get
 import rocks.frieler.kraftsql.expressions.Column as ColumnExpression
 
@@ -81,11 +81,13 @@ class SelectionTest {
     }
 
     @Test
-    // TODO(plan) step 6 (optional): Replace the Equals by a mocked generic Expression, that returns the column as one of its
-    //  subexpressions.
     fun `Selection rejects using a column nested in another Expression, whose name is not in the schema of the source`() {
+        val expression = mockk<Expression<*>> {
+            every { subexpressions } returns listOf(name, ColumnExpression<String>("unknown"))
+        }
+
         shouldThrow<IllegalArgumentException> {
-            Selection(source, listOf((name eq ColumnExpression<String>("unknown")) named "equal"))
+            Selection(source, listOf(expression named "nesting"))
         }.apply {
             message shouldContain "'unknown'"
             message shouldContain source.schema.map { column -> column.name }.toString()
@@ -93,11 +95,13 @@ class SelectionTest {
     }
 
     @Test
-    // TODO(plan) step 6 (optional): Replace the Equals by a mocked generic Expression, that returns the column as one of its
-    //  subexpressions.
     fun `Selection rejects using a column nested in another Expression, whose type differs from the column of the same name in the schema of the source`() {
+        val expression = mockk<Expression<*>> {
+            every { subexpressions } returns listOf(name, ColumnExpression<String>("id"))
+        }
+
         shouldThrow<IllegalArgumentException> {
-            Selection(source, listOf((ColumnExpression<String>("id") eq name) named "equal"))
+            Selection(source, listOf(expression named "nesting"))
         }
     }
 

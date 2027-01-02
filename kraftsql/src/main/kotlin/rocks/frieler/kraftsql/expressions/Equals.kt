@@ -26,7 +26,6 @@ import java.util.Objects
 class Equals internal constructor(
     val left: Expression<*>,
     val right: Expression<*>,
-// TODO(plan) step 6 (optional): Override subexpressions with listOf(left, right).
 ) : Expression<Boolean> {
     init {
         require(left.type.makeNullable() == right.type.makeNullable()) { "Cannot compare expressions of different types '${left.type}' and '${right.type}'." }
@@ -37,6 +36,12 @@ class Equals internal constructor(
      */
     override val type: Type
         get() = Type.BOOLEAN
+
+    /**
+     * The [left] and [right] sides, in this order.
+     */
+    override val subexpressions: List<Expression<*>>
+        get() = listOf(left, right)
 
     /**
      * Returns the comparison in infix notation, with both sides in parentheses, e.g. `(category) eq (stuff)`.

@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test
 import rocks.frieler.kraftsql.data.Type
 import kotlin.reflect.typeOf
 
-// TODO(plan) step 6 (optional): Add a test that the subexpressions of an Equals are its left and right side.
 class EqualsTest {
     private inline fun <reified T> mockExpression(): Expression<T> = mockk {
         every { type } returns Type.get(typeOf<T>())
@@ -87,6 +86,16 @@ class EqualsTest {
 
         equals.left shouldBe nonNullable
         equals.right shouldBe nullable
+    }
+
+    @Test
+    fun `Equals has its left and right side as subexpressions`() {
+        val left = mockExpression<Int>()
+        val right = mockExpression<Int>()
+
+        val equals = left eq right
+
+        equals.subexpressions shouldBe listOf(left, right)
     }
 
     @Test

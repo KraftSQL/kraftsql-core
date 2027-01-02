@@ -1,7 +1,7 @@
 package rocks.frieler.kraftsql.data
 
-import rocks.frieler.kraftsql.expressions.Equals
 import rocks.frieler.kraftsql.expressions.Expression
+import rocks.frieler.kraftsql.expressions.allSubexpressions
 import rocks.frieler.kraftsql.expressions.Column as ColumnExpression
 
 /**
@@ -30,19 +30,11 @@ class Selection(
     init {
         require(expressions.isNotEmpty()) { "Selection needs at least one expression." }
         require(expressions.map { it.name }.toSet().size == expressions.size) { "Selection must not define a column more than once: $expressions." }
-        expressions.flatMap { referencedColumns(it.expression) }.forEach {
+        expressions.flatMap { it.expression.allSubexpressions() }.filterIsInstance<ColumnExpression<*>>().forEach {
             require(source.schema.any { column -> column.name == it.name }) { "No column '${it.name}' in source; did you mean one of ${source.schema.map { column -> column.name }}?" }
             val referencedColumnType = source.schema.first { column -> column.name == it.name }.type
             require(it.type == referencedColumnType) { "Column '${it.name}' in source is of type '$referencedColumnType', which does not match '${it.type}'." }
         }
-    }
-
-    // TODO(plan) step 6 (optional): Replace the `when` over the kinds of Expressions by walking Expression.subexpressions
-    //  recursively, so that only Column needs to be known here and new Expressions need no change.
-    private fun referencedColumns(expression: Expression<*>): List<ColumnExpression<*>> = when (expression) {
-        is ColumnExpression<*> -> listOf(expression)
-        is Equals -> referencedColumns(expression.left) + referencedColumns(expression.right)
-        else -> emptyList()
     }
 
     /**
